@@ -56,12 +56,12 @@ Fed directly from `vagrant_moses`: `sid.run(native_sid.drain_writes(), until)`.
 ## Determinism
 
 Two instances with the same parameters and writes produce identical samples, for both models and
-both methods. Upstream libresidfp dithers the filter's float-to-int conversion from a table indexed by
-a counter held in the process-wide filter-model singleton; `patches/0001-deterministic-rounding.patch`
-(applied at build time) replaces the dither with plain rounding. Other process-wide state is
-immutable after first use (filter and waveform tables). The static setters
-`Filter6581::setFilterRange`/`setCaps` are not exposed. The pinned libresidfp has no `noiseLevel`, so there is no
-`noise_level` option.
+both methods. Upstream libresidfp adds background noise to the output from a generator that is not
+part of the saved state, so the binding sets its noise level to 0; there is no `noise_level` option.
+`patches/0001-round-to-nearest.patch` (applied at build time) makes the filter model's
+float-to-int conversion round rather than truncate. Other process-wide state is immutable after
+first use (filter and waveform tables). The static setters `Filter6581::setFilterRange`/`setCaps`
+are not exposed.
 
 State is not portable across builds. `sid.cycle` is part of the saved state.
 

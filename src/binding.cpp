@@ -113,7 +113,7 @@ public:
       const int32_t x =
           s.externalFilter.clock(static_cast<int32_t>(b.filt[i]) + INT16_MIN);
       if (rs.input(x))
-        out.push_back(rs.getOutput(s.scaleFactor));
+        out.push_back(s.getOutput());
     }
   }
   static const EnvelopeGenerator &env(residfp &r, int v) {
@@ -790,6 +790,7 @@ public:
     if (!sid_.setChipModel(model ? reSIDfp::CSG8580 : reSIDfp::MOS6581))
       throw std::invalid_argument("unsupported chip model");
     sid_.enableFilter(filter);
+    sid_.noiseLevel(0);
     const auto m = method ? reSIDfp::RESAMPLE : reSIDfp::DECIMATE;
     if (!sid_.setSamplingParameters(clock_hz, m, sampling_hz))
       throw std::invalid_argument("unsupported sampling parameters");

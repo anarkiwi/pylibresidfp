@@ -10,13 +10,13 @@ diff --git a/src/State.h b/src/State.h
 -    double filterCurve6581;
 -    double filterRange6581;
 -    double filterCurve8580;
--    bool   old6581caps;
+-    CapsType caps6581;
 +    SamplingMethod method = DECIMATE;
 +    double samplingFrequency = 0.0;
 +    double filterCurve6581 = 0.5;
 +    double filterRange6581 = 19.0 / 39.0;
 +    double filterCurve8580 = 0.5;
-+    bool   old6581caps = false;
++    CapsType caps6581 = CAPS470;
  };
  
- struct State
+ class State

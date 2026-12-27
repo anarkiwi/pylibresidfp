@@ -1,0 +1,12 @@
+diff --git a/src/FilterModelConfig.h b/src/FilterModelConfig.h
+--- a/src/FilterModelConfig.h
++++ b/src/FilterModelConfig.h
+@@ -56,7 +56,7 @@
+ protected:
+     static inline uint16_t to_uint16(double x)
+     {
+-        return static_cast<uint16_t>(x);
++        return static_cast<uint16_t>(x + 0.5);
+     }
+ 
+ protected:
