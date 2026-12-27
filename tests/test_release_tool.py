@@ -84,3 +84,11 @@ def test_a_patch_that_does_not_apply_is_reported(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(tool, "SUBMODULE", str(ROOT / tool.SUBMODULE))
     assert tool.main(["patches"]) == 1
     assert "0001-bad.patch does not apply" in capsys.readouterr().err
+
+
+def test_version_files_agree():
+    found = {
+        tool.VERSION_LINE.search((ROOT / name).read_text()).groups()[1:]
+        for name in tool.VERSION_FILES
+    }
+    assert len(found) == 1, found
